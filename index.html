@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4c7">
+  <title>銀行人類觀察局｜職場渡劫測驗</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --paper: #fff9df;
+      --yellow: #ffd84d;
+      --red: #ff4f4f;
+      --blue: #4a7dff;
+      --green: #46c987;
+      --muted: #705f4d;
+      --shadow: 7px 7px 0 var(--ink);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background: #ffefad;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+
+    #memeBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .14;
+      background-image: radial-gradient(#171717 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+
+    button {
+      font: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(920px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 56px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-weight: 900;
+      transform: rotate(-1deg);
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+
+    .sound-btn {
+      min-width: 46px;
+      min-height: 46px;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      background: white;
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+    }
+
+    .sound-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .screen { display: none; animation: pop .35s ease both; }
+    .screen.active { display: block; }
+
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(12px) scale(.98); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(28px, 6vw, 64px);
+      border: 4px solid var(--ink);
+      border-radius: 26px 26px 16px 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .stamp {
+      position: absolute;
+      top: 24px;
+      right: -18px;
+      padding: 8px 26px;
+      border: 4px solid var(--red);
+      color: var(--red);
+      font-size: clamp(18px, 3vw, 27px);
+      font-weight: 1000;
+      transform: rotate(12deg);
+    }
+
+    .eyebrow, .kicker {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    h1 {
+      max-width: 730px;
+      margin: 20px 0 14px;
+      font-size: clamp(44px, 9vw, 88px);
+      line-height: .95;
+      letter-spacing: -4px;
+    }
+
+    h1 span {
+      display: inline-block;
+      color: var(--red);
+      text-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-2deg);
+    }
+
+    .lead {
+      max-width: 650px;
+      margin: 0;
+      color: #453b32;
+      font-size: clamp(17px, 2.2vw, 21px);
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+
+    .notice {
+      padding: 15px;
+      border: 3px solid var(--ink);
+      background: white;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .notice:nth-child(2) { background: #ddebff; transform: rotate(1deg); }
+    .notice:nth-child(3) { background: #ffdada; transform: rotate(-1deg); }
+
+    .primary-btn, .secondary-btn {
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 15px 23px;
+      color: var(--ink);
+      font-weight: 1000;
+      cursor: pointer;
+      box-shadow: 5px 5px 0 var(--ink);
+      transition: transform .12s, box-shadow .12s;
+    }
+
+    .primary-btn { background: var(--yellow); }
+    .secondary-btn { background: white; }
+
+    .primary-btn:hover, .secondary-btn:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+    .primary-btn:active, .secondary-btn:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 var(--ink); }
+
+    .fine-print {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .quiz-shell {
+      padding: clamp(18px, 4vw, 36px);
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 13px;
+      font-weight: 1000;
+    }
+
+    .progress-track {
+      height: 17px;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      border-radius: 99px;
+      background: white;
+    }
+
+    .progress-fill {
+      width: 4%;
+      height: 100%;
+      background: repeating-linear-gradient(135deg, var(--red) 0 14px, var(--yellow) 14px 28px);
+      transition: width .3s ease;
+    }
+
+    .panic-meter {
+      margin: 11px 0 23px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 900;
+      text-align: right;
+    }
+
+    .question-card {
+      position: relative;
+      min-height: 390px;
+      padding: clamp(20px, 4vw, 34px);
+      border: 3px solid var(--ink);
+      background: white;
+    }
+
+    .question-card::before {
+      content: "內部文件";
+      position: absolute;
+      top: -13px;
+      right: 20px;
+      padding: 3px 9px;
+      border: 2px solid var(--ink);
+      background: var(--red);
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+      transform: rotate(2deg);
+    }
+
+    .category {
+      color: var(--blue);
+      font-size: 14px;
+      font-weight: 1000;
+    }
+
+    .question {
+      margin: 12px 0 25px;
+      font-size: clamp(23px, 4vw, 34px);
+      line-height: 1.35;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .answer {
+      position: relative;
+      width: 100%;
+      padding: 15px 17px 15px 55px;
+      border: 3px solid var(--ink);
+      background: #fffdf4;
+      color: var(--ink);
+      font-weight: 800;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .12s, background .12s;
+    }
+
+    .answer::before {
+      content: attr(data-key);
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      display: grid;
+      width: 29px;
+      height: 29px;
+      place-items: center;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: white;
+      transform: translateY(-50%);
+    }
+
+    .answer:hover, .answer:focus-visible {
+      outline: none;
+      background: var(--yellow);
+      transform: translateX(5px);
+    }
+
+    .answer:disabled { cursor: default; }
+    .answer.chosen { background: var(--green); transform: translateX(8px); }
+
+    .reaction {
+      min-height: 45px;
+      margin-top: 14px;
+      padding: 10px 13px;
+      border-left: 6px solid var(--red);
+      background: #fff0f0;
+      font-weight: 900;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: .2s;
+    }
+
+    .reaction.show { opacity: 1; transform: none; }
+
+    .result-card {
+      overflow: hidden;
+      border: 4px solid var(--ink);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .result-banner {
+      padding: 13px 20px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--red);
+      color: white;
+      font-weight: 1000;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+
+    .result-body { padding: clamp(24px, 5vw, 50px); }
+
+    .result-emoji {
+      display: inline-grid;
+      width: 92px;
+      height: 92px;
+      place-items: center;
+      border: 4px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 5px 5px 0 var(--ink);
+      font-size: 51px;
+      transform: rotate(-5deg);
+    }
+
+    .result-title {
+      margin: 20px 0 8px;
+      font-size: clamp(34px, 7vw, 66px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .result-subtitle {
+      margin: 0 0 26px;
+      color: var(--red);
+      font-size: 19px;
+      font-weight: 1000;
+    }
+
+    .result-copy {
+      max-width: 720px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 28px 0;
+    }
+
+    .stat {
+      padding: 13px 8px;
+      border: 3px solid var(--ink);
+      background: white;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 5px;
+      font-size: 24px;
+    }
+
+    .quote {
+      padding: 18px;
+      border: 3px dashed var(--ink);
+      background: #ddebff;
+      font-size: 18px;
+      font-weight: 1000;
+      line-height: 1.55;
+      transform: rotate(-.5deg);
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 10;
+      padding: 12px 18px;
+      border: 3px solid var(--ink);
+      background: var(--ink);
+      color: white;
+      font-weight: 900;
+      transform: translate(-50%, 130%);
+      transition: transform .25s;
+    }
+
+    .toast.show { transform: translate(-50%, 0); }
+
+    @media (max-width: 650px) {
+      .app { width: min(100% - 18px, 920px); padding-top: 14px; }
+      .topbar { margin-bottom: 13px; }
+      .brand { font-size: 13px; }
+      .hero { padding: 30px 20px; }
+      .stamp { top: 18px; right: -31px; font-size: 15px; }
+      h1 { margin-top: 18px; letter-spacing: -2px; }
+      .notice-grid, .stats { grid-template-columns: 1fr 1fr; }
+      .notice:last-child { grid-column: 1 / -1; }
+      .question-card { min-height: 445px; padding: 23px 16px; }
+      .answer { padding-left: 51px; }
+      .result-actions > button { flex: 1 1 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="memeBackdrop" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">金</span>銀行人類觀察局</div>
+      <button class="sound-btn" id="soundBtn" type="button" aria-label="切換音效" title="切換音效">🔊</button>
+    </header>
+
+    <section class="screen active" id="startScreen">
+      <div class="hero">
+        <div class="stamp">非正式公文</div>
+        <span class="eyebrow">職場生存能力檢定・第 87 屆</span>
+        <h1>你在銀行<br><span>渡過幾劫？</span></h1>
+        <p class="lead">25 個荒謬情境，檢驗你是否曾被雷包同事、神奇客人、KPI 與印表機聯手進行職場教育。</p>
+
+        <div class="notice-grid">
+          <div class="notice">⏱ 約 5 分鐘</div>
+          <div class="notice">🧾 不查聯徵</div>
+          <div class="notice">💸 不保證加薪</div>
+        </div>
+
+        <button class="primary-btn" id="startBtn" type="button">開始臨櫃渡劫 →</button>
+        <p class="fine-print">本測驗純屬娛樂。若感到過度真實，請先喝水，再考慮更新履歷。</p>
+      </div>
+    </section>
+
+    <section class="screen" id="quizScreen" aria-live="polite">
+      <div class="quiz-shell">
+        <div class="quiz-head">
+          <span id="questionCount">第 1 題 / 共 25 題</span>
+          <span id="statusText">精神餘額：充足</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="測驗進度" aria-valuemin="0" aria-valuemax="25" aria-valuenow="1">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="panic-meter" id="panicMeter">崩潰指數：▰▱▱▱▱</div>
+
+        <article class="question-card" id="questionCard">
+          <div class="category" id="category"></div>
+          <h2 class="question" id="question"></h2>
+          <div class="answers" id="answers"></div>
+          <div class="reaction" id="reaction"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="screen" id="resultScreen">
+      <div class="result-card">
+        <div class="result-banner">銀行職場生存鑑定報告｜本文件沒有法律效力但很有感</div>
+        <div class="result-body">
+          <div class="result-emoji" id="resultEmoji">🏦</div>
+          <h2 class="result-title" id="resultTitle"></h2>
+          <p class="result-subtitle" id="resultSubtitle"></p>
+          <p class="result-copy" id="resultCopy"></p>
+
+          <div class="stats">
+            <div class="stat">客人耐受<strong id="customerStat">0%</strong></div>
+            <div class="stat">同事抗雷<strong id="coworkerStat">0%</strong></div>
+            <div class="stat">流程求生<strong id="processStat">0%</strong></div>
+            <div class="stat">荒謬感知<strong id="chaosStat">0%</strong></div>
+          </div>
+
+          <div class="quote" id="resultQuote"></div>
+          <div class="result-actions">
+            <button class="primary-btn" id="shareBtn" type="button">複製我的荒謬報告</button>
+            <button class="secondary-btn" id="restartBtn" type="button">再輪一次值班</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status">已複製，請傳給最懂的同事。</div>
+
+  <script>
+    const questions = [
+      {
+        category: "客戶行為觀察",
+        text: "客人抽了號碼牌，三秒後走來問：「怎麼還沒叫到我？」你會？",
+        answers: ["微笑說明前面還有 18 位", "看號碼牌，再看客人，確認時空是否扭曲", "立刻懷疑叫號機是不是又壞了", "請他坐下，心裡默念今天才剛開始"],
+        scores: [2, 3, 1, 4],
+        trait: "customer",
+        reactions: ["標準答案，但你的靈魂少了 2%。", "合理，銀行附近偶爾有蟲洞。", "機器：這次真的不是我。", "資深微笑已自動上線。"]
+      },
+      {
+        category: "印鑑玄學",
+        text: "客人說：「我印章忘了帶，但我本人來了耶！」你的內心字幕是？",
+        answers: ["本人跟印鑑是兩套驗證，謝謝", "那提款卡忘了帶，ATM 也要認臉嗎", "開始用最柔軟的語氣講最堅硬的規定", "已預見接下來 15 分鐘的攻防戰"],
+        scores: [2, 3, 4, 4],
+        trait: "process",
+        reactions: ["規章守門員，敬禮。", "ATM 表示不要把我拖下水。", "這就是櫃員的語言藝術。", "你有看見未來的能力。"]
+      },
+      {
+        category: "雷包同事圖鑑",
+        text: "同事下班前 3 分鐘說：「這件很簡單，你幫我收一下尾。」通常代表？",
+        answers: ["真的只差一個步驟", "缺件、缺簽名、缺常識，三缺一", "今晚的晚餐要改成消夜", "他所謂的尾，是霸王龍的尾"],
+        scores: [0, 4, 3, 4],
+        trait: "coworker",
+        reactions: ["你還保有珍貴的信任。", "恭喜答對職場閱讀測驗。", "外送平台已感應到你。", "很長，而且會甩到你。"]
+      },
+      {
+        category: "電話照會求生",
+        text: "電話接起來，對方第一句：「你們銀行為什麼這麼麻煩？」你會先？",
+        answers: ["確認他到底要辦什麼", "把耳機拿遠 2 公分保護聽力", "按下腦內的情緒靜音鍵", "想起面試時說自己喜歡服務人群"],
+        scores: [2, 3, 4, 4],
+        trait: "customer",
+        reactions: ["專業，先把謎題解鎖。", "職業安全很重要。", "此功能僅資深員工開放。", "當年的你，眼神還有光。"]
+      },
+      {
+        category: "主管語言翻譯",
+        text: "主管說：「這個月大家再努力一下。」正確翻譯是？",
+        answers: ["大家一起加油", "KPI 還差一座玉山那麼高", "下班時間僅供參考", "主管已經努力把壓力轉寄給你"],
+        scores: [0, 3, 3, 4],
+        trait: "chaos",
+        reactions: ["純真的回答，值得列管保護。", "而且沒有纜車。", "打卡機聽了都想哭。", "郵件主旨：FWD: 壓力。"]
+      },
+      {
+        category: "存摺考古學",
+        text: "客人拿出一本邊角捲曲、字體褪色的存摺說不能補登，你判斷？",
+        answers: ["先確認磁條與頁面", "這不是存摺，是家族傳承文物", "補摺機看到它可能會裝死", "客人等等會問為什麼不能印十年前明細"],
+        scores: [2, 3, 3, 4],
+        trait: "process",
+        reactions: ["穩健，先不對文物失禮。", "建議戴白手套處理。", "機器也有求生本能。", "你已熟悉劇本。"]
+      },
+      {
+        category: "午休都市傳說",
+        text: "你剛打開便當，櫃台立刻湧入五組客人。這種現象稱為？",
+        answers: ["尖峰時段", "便當召喚術", "銀行業熱力學：飯越熱，客人越多", "宇宙不允許櫃員吃熱食"],
+        scores: [1, 3, 4, 4],
+        trait: "chaos",
+        reactions: ["理性分析，但飯還是冷了。", "香味跨越了玻璃門。", "可投稿國際期刊。", "這條定律從未被推翻。"]
+      },
+      {
+        category: "文件黑洞",
+        text: "同事問：「我剛剛放桌上的文件呢？」最可能在哪？",
+        answers: ["同事自己手上", "影印機旁邊", "夾在完全不相關的資料裡", "以上皆是，並且他會先問你"],
+        scores: [2, 2, 3, 4],
+        trait: "coworker",
+        reactions: ["常見，視線盲區是手。", "影印機旁是文件休息站。", "文件也想轉職。", "資深同事雷達確認。"]
+      },
+      {
+        category: "金融常識震撼",
+        text: "客人問：「我帳戶沒錢，為什麼不能領五萬？」你最想回答？",
+        answers: ["因為餘額不足", "因為這是銀行，不是許願池", "可以，但要先存五萬", "我也每天問薪轉帳戶同樣的問題"],
+        scores: [1, 4, 3, 4],
+        trait: "customer",
+        reactions: ["精準到無法反駁。", "請勿投入硬幣許願。", "數學老師感到欣慰。", "薪水：已讀不回。"]
+      },
+      {
+        category: "開會生存學",
+        text: "一場原本 10 分鐘的晨會進行到第 45 分鐘，你在做什麼？",
+        answers: ["認真筆記", "計算主管說了幾次「簡單講」", "眼神專注，靈魂在排午餐", "研究牆上時鐘是不是走得比較慢"],
+        scores: [0, 3, 3, 4],
+        trait: "coworker",
+        reactions: ["你可能就是會議紀錄本人。", "目前統計 27 次。", "一心二用的專業人才。", "相對論銀行分行實驗。"]
+      },
+      {
+        category: "密碼攻防戰",
+        text: "客人忘記網銀密碼，連錯五次後問：「是不是你們系統有問題？」你會？",
+        answers: ["協助重設並說明安全機制", "尊重他堅定的五次嘗試", "詢問密碼是不是跟昨天一樣忘記", "在心裡替系統請律師"],
+        scores: [2, 3, 4, 4],
+        trait: "customer",
+        reactions: ["專業模式穩定運作。", "毅力可嘉，方向不明。", "連續劇第二季。", "系統目前不接受採訪。"]
+      },
+      {
+        category: "新人震撼教育",
+        text: "新人問：「今天看起來不忙耶？」資深員工會？",
+        answers: ["微笑點頭", "立刻敲木頭", "請他把這句話吞回去", "看向門口，準備迎接旅行團"],
+        scores: [0, 3, 4, 4],
+        trait: "coworker",
+        reactions: ["你還沒見過禁語的力量。", "有拜有保庇。", "快，還來得及。", "門已經開始震動。"]
+      },
+      {
+        category: "現金櫃檯驚魂",
+        text: "結帳差了 100 元，你第一個反應是？",
+        answers: ["重新清點與核對交易", "心跳直接切換成搖滾模式", "回想今天每一張鈔票的人生軌跡", "宣布今晚所有行程自動取消"],
+        scores: [2, 3, 4, 4],
+        trait: "process",
+        reactions: ["正確流程，手可能還是抖。", "鼓手已進入副歌。", "CSI：櫃檯現場。", "朋友：又來？"]
+      },
+      {
+        category: "號碼牌哲學",
+        text: "有人沒抽號碼牌直接坐到櫃台說：「我只是問一下。」後續通常是？",
+        answers: ["真的只問一句", "拿出十二份文件", "開始辦一筆需要 40 分鐘的業務", "問完後說「那順便幫我……」"],
+        scores: [0, 3, 4, 4],
+        trait: "customer",
+        reactions: ["稀有事件，建議買彩券。", "公事包是空間魔法。", "時間管理大師，管理你的時間。", "「順便」是最高級警報。"]
+      },
+      {
+        category: "設備背叛",
+        text: "印表機在最忙時顯示卡紙，你會先打開哪裡？",
+        answers: ["依畫面指示檢查", "所有能打開的地方", "同事群組，搜尋上次誰修過", "人生職缺網站"],
+        scores: [2, 3, 3, 4],
+        trait: "process",
+        reactions: ["冷靜得像原廠工程師。", "印表機被完整解剖。", "知識管理的最佳實例。", "這個分頁一直都開著吧。"]
+      },
+      {
+        category: "業績推廣修羅場",
+        text: "客人只是來換存摺，主管在背後用眼神暗示你推產品。你？",
+        answers: ["自然詢問需求", "用眉毛回覆主管「現在？」", "開始一場彼此都尷尬的介紹", "假裝沒接收到主管的腦波"],
+        scores: [2, 3, 4, 3],
+        trait: "chaos",
+        reactions: ["專業且自然，罕見技能。", "眉毛通訊協定已建立。", "空氣尷尬到可以質押。", "訊號不良，請稍後再試。"]
+      },
+      {
+        category: "午休同事學",
+        text: "同事問「要不要一起訂飲料」，真正困難的是？",
+        answers: ["選店家", "湊外送門檻", "有人永遠最後一秒改甜度", "飲料到了卻找不到是誰的"],
+        scores: [1, 2, 3, 4],
+        trait: "coworker",
+        reactions: ["民主程序正式開始。", "財務專業用在正確地方。", "訂單已送出才是修改時機。", "無主珍奶等待認領。"]
+      },
+      {
+        category: "臨櫃時間魔法",
+        text: "營業時間結束前一分鐘，一位客人提著厚資料袋走進來。你看見的是？",
+        answers: ["一位需要服務的客人", "今晚消失的半小時", "命運遞來的加班申請書", "門口保全同情的眼神"],
+        scores: [1, 3, 4, 4],
+        trait: "chaos",
+        reactions: ["服務精神滿分。", "時間已遭扣押。", "申請人與核准人都是命運。", "無聲勝有聲。"]
+      },
+      {
+        category: "防詐心理戰",
+        text: "客人堅持要匯款給「國外將軍男友」，你會？",
+        answers: ["依防詐流程關懷提問", "忍住不問將軍為何需要借錢", "請警方一起加入這段感情", "感嘆愛情讓金融監理更困難"],
+        scores: [3, 3, 4, 4],
+        trait: "customer",
+        reactions: ["你正在守住他的退休金。", "將軍的財務狀況令人擔憂。", "這段關係需要第三方見證。", "愛情很盲，匯款要看清。"]
+      },
+      {
+        category: "流程套娃",
+        text: "你被告知這份表單要先蓋章才能申請章。你的反應？",
+        answers: ["再確認一次流程", "開始尋找流程的入口", "懷疑自己進入公文版俄羅斯娃娃", "接受銀行流程是一種抽象藝術"],
+        scores: [2, 3, 4, 4],
+        trait: "process",
+        reactions: ["謹慎，或許還有隱藏附件。", "入口可能要另一張表申請。", "打開一層，裡面還有一層。", "作品名：《請依規辦理》。"]
+      },
+      {
+        category: "客訴經典句",
+        text: "客人說：「我在你們銀行放很多錢耶！」你猜下一句？",
+        answers: ["所以請提供更好的服務", "可以不用排隊嗎", "這個規定不能為我改一下嗎", "三句一起來"],
+        scores: [1, 3, 3, 4],
+        trait: "customer",
+        reactions: ["前奏已經響起。", "號碼牌突然失去價值。", "法規聽了決定保持沉默。", "豪華組合餐。"]
+      },
+      {
+        category: "代理人迷霧",
+        text: "同事休假前說：「我的事情都有交代。」隔天你發現？",
+        answers: ["交接清楚，歲月靜好", "密碼沒給、進度不明、電話一直來", "唯一交代是桌上一張便利貼", "他把混亂交代給了宇宙"],
+        scores: [0, 4, 3, 4],
+        trait: "coworker",
+        reactions: ["請珍惜這位同事。", "標準休假防禦術。", "上面可能只寫「麻煩了」。", "宇宙拒絕簽收。"]
+      },
+      {
+        category: "下班幻覺",
+        text: "你關掉電腦準備下班，主管突然叫你的名字。你會？",
+        answers: ["轉身詢問有什麼事", "動作定格三秒", "先判斷語氣是小事還是世界末日", "靈魂已出門，肉體回頭"],
+        scores: [1, 3, 4, 4],
+        trait: "chaos",
+        reactions: ["穩定，值得信賴。", "系統正在重新登入。", "聲紋分析完成：不妙。", "請稍候，靈魂正在回傳。"]
+      },
+      {
+        category: "稽核突襲",
+        text: "聽到「今天稽核會來」，辦公室瞬間會？",
+        answers: ["照常運作", "桌面乾淨得像樣品屋", "大家突然開始關心每一張紙", "昨天亂放的人今天最忙著提醒別人"],
+        scores: [0, 3, 3, 4],
+        trait: "process",
+        reactions: ["你的單位內控可能真的很好。", "連灰塵都有編號。", "紙張突然獲得完整人權。", "職場經典：先喊先贏。"]
+      },
+      {
+        category: "終極職場鑑定",
+        text: "下列哪一句最能證明你待過銀行？",
+        answers: ["「麻煩這邊簽名，跟留存印鑑一樣。」", "「不好意思，這個要本人辦理。」", "「系統有點慢，請稍等一下。」", "以上三句都曾說到沒有感情"],
+        scores: [2, 2, 2, 5],
+        trait: "chaos",
+        reactions: ["標準台詞之一。", "客人即將問：為什麼？", "系統：我承擔了太多。", "鑑定完成，資歷藏不住。"]
+      }
+    ];
+
+    const state = {
+      index: 0,
+      total: 0,
+      sound: true,
+      locked: false,
+      traits: { customer: 0, coworker: 0, process: 0, chaos: 0 },
+      counts: { customer: 0, coworker: 0, process: 0, chaos: 0 }
+    };
+
+    const screens = {
+      start: document.querySelector("#startScreen"),
+      quiz: document.querySelector("#quizScreen"),
+      result: document.querySelector("#resultScreen")
+    };
+    const questionCount = document.querySelector("#questionCount");
+    const statusText = document.querySelector("#statusText");
+    const progressFill = document.querySelector("#progressFill");
+    const progressTrack = document.querySelector(".progress-track");
+    const panicMeter = document.querySelector("#panicMeter");
+    const category = document.querySelector("#category");
+    const question = document.querySelector("#question");
+    const answers = document.querySelector("#answers");
+    const reaction = document.querySelector("#reaction");
+    const questionCard = document.querySelector("#questionCard");
+
+    function showScreen(name) {
+      Object.values(screens).forEach(screen => screen.classList.remove("active"));
+      screens[name].classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function beep(frequency = 440, duration = .06, type = "square") {
+      if (!state.sound) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const audio = beep.context || (beep.context = new AudioContext());
+        if (audio.state === "suspended") audio.resume().catch(() => {});
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.035, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration);
+        oscillator.connect(gain).connect(audio.destination);
+        oscillator.start();
+        oscillator.stop(audio.currentTime + duration);
+      } catch {
+        state.sound = false;
+        document.querySelector("#soundBtn").textContent = "🔇";
+      }
+    }
+
+    function renderQuestion() {
+      state.locked = false;
+      reaction.classList.remove("show");
+      const item = questions[state.index];
+      const progress = ((state.index + 1) / questions.length) * 100;
+      const panic = Math.min(5, Math.max(1, Math.ceil((state.index + 1) / 5)));
+
+      questionCount.textContent = `第 ${state.index + 1} 題 / 共 ${questions.length} 題`;
+      statusText.textContent = ["精神餘額：充足", "精神餘額：尚可", "精神餘額：可疑", "精神餘額：見底", "精神餘額：已透支"][panic - 1];
+      progressFill.style.width = `${progress}%`;
+      progressTrack.setAttribute("aria-valuenow", state.index + 1);
+      panicMeter.textContent = `崩潰指數：${"▰".repeat(panic)}${"▱".repeat(5 - panic)}`;
+      category.textContent = `【${item.category}】`;
+      question.textContent = item.text;
+      answers.innerHTML = "";
+
+      item.answers.forEach((text, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.dataset.key = String.fromCharCode(65 + index);
+        button.textContent = text;
+        button.addEventListener("click", () => selectAnswer(index, button));
+        answers.appendChild(button);
+      });
+
+      if (typeof questionCard.animate === "function") {
+        questionCard.animate(
+          [{ opacity: .4, transform: "translateX(10px)" }, { opacity: 1, transform: "none" }],
+          { duration: 220, easing: "ease-out" }
+        );
+      }
+    }
+
+    function selectAnswer(answerIndex, button) {
+      if (state.locked) return;
+      state.locked = true;
+      const item = questions[state.index];
+      const score = item.scores[answerIndex];
+
+      state.total += score;
+      state.traits[item.trait] += score;
+      state.counts[item.trait] += 1;
+
+      document.querySelectorAll(".answer").forEach(el => el.disabled = true);
+      button.classList.add("chosen");
+      reaction.textContent = item.reactions[answerIndex];
+      reaction.classList.add("show");
+      beep(330 + answerIndex * 90, .08, answerIndex === 3 ? "sawtooth" : "square");
+
+      setTimeout(() => {
+        state.index += 1;
+        if (state.index < questions.length) {
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 720);
+    }
+
+    function getResult(score) {
+      if (score <= 35) {
+        return {
+          emoji: "🌱",
+          title: "銀行新人保護區",
+          subtitle: "你的眼神裡，還有尚未被流程磨掉的光。",
+          copy: "你可能剛進銀行、曾經短暫路過，或擁有非常強大的心理防護罩。你仍相信「很簡單」是真的簡單，也相信客人說「只問一下」真的只問一下。請珍惜這份純真，它在銀行屬於高風險稀有資產。",
+          quote: "今日職場箴言：不要在營業廳說「今天好像不忙」。"
+        };
+      }
+      if (score <= 58) {
+        return {
+          emoji: "🙂",
+          title: "微笑服務戰士",
+          subtitle: "嘴角上揚 15 度，內心已完成三次客訴演練。",
+          copy: "你熟悉銀行的基本荒謬，也懂得在規定、客人與主管之間維持一種精密平衡。遇到問題時你會先處理，不會先崩潰；但便當冷掉或印表機卡紙時，還是會短暫懷疑人生。",
+          quote: "你的專業不是不崩潰，而是崩潰時仍記得請客人在這裡簽名。"
+        };
+      }
+      if (score <= 78) {
+        return {
+          emoji: "🧘",
+          title: "臨櫃渡劫大師",
+          subtitle: "任何荒謬進到你面前，都會先被編號、蓋章、歸檔。",
+          copy: "你絕對看過場面。客人還沒說完第一句，你已經預測到缺哪份文件；同事說「幫忙一下」，你已經取消晚餐。你不只在銀行工作過，你還發展出一套能把情緒暫存、下班後再批次處理的成熟系統。",
+          quote: "你不是沒有情緒，你只是知道情緒沒有主管核章不能生效。"
+        };
+      }
+      if (score <= 94) {
+        return {
+          emoji: "🔥",
+          title: "九世銀行鎮行神獸",
+          subtitle: "你不是來上班的，你是來維持金融秩序的。",
+          copy: "你已經歷過叫號機故障、月底結帳、神祕匯款、稽核突襲與下班前一分鐘的大型案件。普通荒謬無法撼動你，只有系統當機能讓你的眉毛輕微移動。後輩看到你，就像看到一本會走路的作業手冊。",
+          quote: "傳說只要你坐上櫃台，連印表機都會自動把卡紙吐出來。"
+        };
+      }
+      return {
+        emoji: "👁️",
+        title: "表面在職・靈魂離行",
+        subtitle: "肉體負責打卡，靈魂早已完成離職交接。",
+        copy: "所有題目你都感到過度熟悉，甚至能補充更荒謬的真實案例。你已把職場痛苦煉成笑話，把客訴當背景音，把主管暗示當環境雜訊。你的銀行資歷不是年資，而是一種無法從眼神隱藏的氣質。",
+        quote: "系統沒有當機，只是它也跟你一樣，需要一點時間思考人生。"
+      };
+    }
+
+    function statPercent(trait) {
+      const max = state.counts[trait] * 5;
+      return max ? Math.round((state.traits[trait] / max) * 100) : 0;
+    }
+
+    function showResult() {
+      const result = getResult(state.total);
+      document.querySelector("#resultEmoji").textContent = result.emoji;
+      document.querySelector("#resultTitle").textContent = result.title;
+      document.querySelector("#resultSubtitle").textContent = result.subtitle;
+      document.querySelector("#resultCopy").textContent = result.copy;
+      document.querySelector("#resultQuote").textContent = `「${result.quote}」`;
+      document.querySelector("#customerStat").textContent = `${statPercent("customer")}%`;
+      document.querySelector("#coworkerStat").textContent = `${statPercent("coworker")}%`;
+      document.querySelector("#processStat").textContent = `${statPercent("process")}%`;
+      document.querySelector("#chaosStat").textContent = `${statPercent("chaos")}%`;
+      showScreen("result");
+      beep(523, .12, "triangle");
+      setTimeout(() => beep(659, .12, "triangle"), 120);
+      setTimeout(() => beep(784, .2, "triangle"), 240);
+    }
+
+    function restart() {
+      state.index = 0;
+      state.total = 0;
+      state.locked = false;
+      Object.keys(state.traits).forEach(key => {
+        state.traits[key] = 0;
+        state.counts[key] = 0;
+      });
+      showScreen("quiz");
+      renderQuestion();
+    }
+
+    document.querySelector("#startBtn").addEventListener("click", () => {
+      beep(520, .09);
+      showScreen("quiz");
+      renderQuestion();
+    });
+
+    document.querySelector("#restartBtn").addEventListener("click", restart);
+
+    document.querySelector("#soundBtn").addEventListener("click", event => {
+      state.sound = !state.sound;
+      event.currentTarget.textContent = state.sound ? "🔊" : "🔇";
+      event.currentTarget.setAttribute("aria-label", state.sound ? "關閉音效" : "開啟音效");
+      if (state.sound) beep(600, .08);
+    });
+
+    document.querySelector("#shareBtn").addEventListener("click", async () => {
+      const title = document.querySelector("#resultTitle").textContent;
+      const text = `我的銀行職場鑑定是「${title}」！25 題銀行人類觀察測驗，結果準到想填離職單。`;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      const toast = document.querySelector("#toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+      beep(720, .08);
+    });
+
+    const backdrop = document.querySelector("#memeBackdrop");
+    const ctx = backdrop.getContext("2d");
+    let shapes = [];
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+
+    function resizeBackdrop() {
+      if (!ctx) return;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      backdrop.width = width * dpr;
+      backdrop.height = height * dpr;
+      backdrop.style.width = `${width}px`;
+      backdrop.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      shapes = Array.from({ length: Math.max(14, Math.floor(width / 75)) }, (_, index) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 22 + Math.random() * 40,
+        speed: .08 + Math.random() * .22,
+        drift: (Math.random() - .5) * .15,
+        rotation: Math.random() * Math.PI,
+        type: index % 4
+      }));
+    }
+
+    function drawBackdrop(time) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = "#ffefad";
+      ctx.fillRect(0, 0, width, height);
+
+      shapes.forEach(shape => {
+        shape.y -= shape.speed;
+        shape.x += shape.drift;
+        shape.rotation += .0015;
+        if (shape.y < -80) {
+          shape.y = height + 80;
+          shape.x = Math.random() * width;
+        }
+
+        ctx.save();
+        ctx.translate(shape.x, shape.y);
+        ctx.rotate(shape.rotation + Math.sin(time / 2500) * .04);
+        ctx.globalAlpha = .12;
+        ctx.strokeStyle = "#171717";
+        ctx.fillStyle = shape.type === 0 ? "#ff4f4f" : shape.type === 1 ? "#4a7dff" : "#ffffff";
+        ctx.lineWidth = 3;
+
+        if (shape.type === 0) {
+          ctx.fillRect(-shape.size / 2, -shape.size / 3, shape.size, shape.size * .66);
+          ctx.strokeRect(-shape.size / 2, -shape.size / 3, shape.size, shape.size * .66);
+          ctx.fillStyle = "#171717";
+          ctx.font = `900 ${Math.floor(shape.size * .35)}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("$", 0, 0);
+        } else if (shape.type === 1) {
+          ctx.beginPath();
+          ctx.moveTo(-shape.size / 2, shape.size / 3);
+          ctx.lineTo(0, -shape.size / 2);
+          ctx.lineTo(shape.size / 2, shape.size / 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(-shape.size * .6, shape.size / 3);
+          ctx.lineTo(shape.size * .6, shape.size / 3);
+          ctx.stroke();
+        } else if (shape.type === 2) {
+          ctx.beginPath();
+          ctx.arc(0, 0, shape.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-shape.size * .16, -shape.size * .07, 2, 0, Math.PI * 2);
+          ctx.arc(shape.size * .16, -shape.size * .07, 2, 0, Math.PI * 2);
+          ctx.fillStyle = "#171717";
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(0, shape.size * .22, shape.size * .18, Math.PI, 0);
+          ctx.stroke();
+        } else {
+          ctx.strokeRect(-shape.size / 2, -shape.size / 2, shape.size, shape.size);
+          ctx.beginPath();
+          ctx.moveTo(-shape.size * .32, -shape.size * .2);
+          ctx.lineTo(shape.size * .3, -shape.size * .2);
+          ctx.moveTo(-shape.size * .32, 0);
+          ctx.lineTo(shape.size * .15, 0);
+          ctx.moveTo(-shape.size * .32, shape.size * .2);
+          ctx.lineTo(shape.size * .25, shape.size * .2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      requestAnimationFrame(drawBackdrop);
+    }
+
+    window.addEventListener("resize", resizeBackdrop);
+    if (ctx) {
+      resizeBackdrop();
+      requestAnimationFrame(drawBackdrop);
+    }
+  </script>
+</body>
+</html>
